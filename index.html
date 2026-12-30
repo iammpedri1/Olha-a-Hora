@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Hora Livre — tempo que fica</title>
+<meta name="description" content="Loja de relógios masculinos com catálogo, filtro, busca e carrinho na própria página." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%231a2230' stroke-width='8'/%3E%3Cpath d='M50 28v22l16 10' fill='none' stroke='%238a6524' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body id="top">
@@ -42,9 +44,9 @@
       <h2>Catálogo</h2>
       <div class="ferramentas">
         <div class="filtros" role="group" aria-label="Filtrar por categoria">
-          <button class="botao-filtro is-active" type="button" data-filter="todos">Todos</button>
-          <button class="botao-filtro" type="button" data-filter="classico">Clássico</button>
-          <button class="botao-filtro" type="button" data-filter="cor">Cor</button>
+          <button class="botao-filtro is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="botao-filtro" type="button" data-filter="classico" aria-pressed="false">Clássico</button>
+          <button class="botao-filtro" type="button" data-filter="cor" aria-pressed="false">Cor</button>
         </div>
         <label class="busca">
           <span class="sr-only">Buscar relógio</span>
@@ -86,7 +88,7 @@
         <button class="comprar" type="button" data-buy>Comprar</button>
       </article>
     </div>
-    <p class="vazio" id="sem-resultados" hidden>Nenhum relógio encontrado.</p>
+    <p class="vazio" id="sem-resultados" aria-live="polite" hidden>Nenhum relógio encontrado.</p>
   </section>
 
   <section class="compras" id="compras">

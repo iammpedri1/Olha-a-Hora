@@ -5,13 +5,23 @@ const semResultados = document.getElementById('sem-resultados');
 
 let filtroAtivo = 'todos';
 
+// Ignora acentos, maiúsculas e espaços repetidos na busca.
+function normalizarTexto(texto) {
+  return texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function atualizarCatalogo() {
-  const termoBusca = campoBusca.value.trim().toLowerCase();
+  const termoBusca = normalizarTexto(campoBusca.value);
   let visiveis = 0;
 
   cardsProduto.forEach((card) => {
     const combinaCategoria = filtroAtivo === 'todos' || card.dataset.category === filtroAtivo;
-    const combinaBusca = card.querySelector('h3').textContent.toLowerCase().includes(termoBusca);
+    const combinaBusca = normalizarTexto(card.querySelector('h3').textContent).includes(termoBusca);
     const mostrar = combinaCategoria && combinaBusca;
     card.style.display = mostrar ? '' : 'none';
     if (mostrar) visiveis += 1;
@@ -22,8 +32,12 @@ function atualizarCatalogo() {
 
 botoesFiltro.forEach((botao) => {
   botao.addEventListener('click', () => {
-    botoesFiltro.forEach((b) => b.classList.remove('is-active'));
+    botoesFiltro.forEach((b) => {
+      b.classList.remove('is-active');
+      b.setAttribute('aria-pressed', 'false');
+    });
     botao.classList.add('is-active');
+    botao.setAttribute('aria-pressed', 'true');
     filtroAtivo = botao.dataset.filter;
     atualizarCatalogo();
   });
@@ -55,6 +69,7 @@ function desenharCarrinho() {
     remover.type = 'button';
     remover.className = 'remover';
     remover.textContent = 'Remover';
+    remover.setAttribute('aria-label', `Remover ${item.nome} das compras`);
     remover.addEventListener('click', () => {
       itens.splice(indice, 1);
       desenharCarrinho();
@@ -76,6 +91,7 @@ document.querySelectorAll('[data-buy]').forEach((botao) => {
     itens.push({ nome: card.dataset.name, preco: Number(card.dataset.price) });
     desenharCarrinho();
     botao.textContent = 'Adicionado';
-    setTimeout(() => { botao.textContent = 'Comprar'; }, 1200);
+    clearTimeout(botao.temporizador);
+    botao.temporizador = setTimeout(() => { botao.textContent = 'Comprar'; }, 1200);
   });
 });
