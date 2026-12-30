@@ -1,147 +1,104 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hora Livre — tempo que fica</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="cabecalho">
-      <a class="topo" href="#top">hora // livre</a>
-      <nav class="menu">
-        <a href="#relogioM">Catálogo</a>
-        <a href="#compras">Suas compras</a>
-      </nav>
-    </header>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hora Livre — tempo que fica</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+<header class="cabecalho">
+  <a class="marca" href="#top">hora <span>//</span> livre</a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#compras">Suas compras <span id="cart-count" class="contador" hidden>0</span></a>
+  </nav>
+</header>
 
-    <!-- Apresentação / Hero -->
-      <section class="hero" id="apresentacao">
-        <div class="hero-content">
-          <span class="hero-badge">Nova Coleção • 2026</span>
-          <h1>O tempo não para, a sua essência também não.</h1>
-          <p class="hero-subtitle">
-            Relógios masculinos com design autoral, acabamento em aço e precisão
-            pensada para acompanhar cada momento do seu ritmo.
-          </p>
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="rotulo">Nova coleção · 2026</p>
+      <h1>O tempo não para, a sua essência também não.</h1>
+      <p class="hero-sub">Relógios masculinos com design autoral, acabamento em aço e precisão pensada para acompanhar cada momento do seu ritmo.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-principal" href="#catalogo">Explorar catálogo</a>
+        <a class="btn btn-secundario" href="#compras">Ver minhas compras</a>
+      </div>
+      <dl class="hero-detalhes">
+        <div><dt>2 anos</dt><dd>de garantia</dd></div>
+        <div><dt>Aço 316L</dt><dd>alta durabilidade</dd></div>
+        <div><dt>5 ATM</dt><dd>resistência à água</dd></div>
+      </dl>
+    </div>
+    <figure class="destaque">
+      <img class="hero-foto" src="assets/hero-relogio-no-pulso.svg" alt="Homem de terno conferindo o relógio de pulso na rua" width="1200" height="627" fetchpriority="high" />
+      <figcaption><span>Coleção masculina · Aço</span><strong>Precisão para o seu ritmo</strong></figcaption>
+    </figure>
+  </section>
 
-          <div class="hero-actions">
-            <a class="btn-primary" href="#relogioM">Explorar catálogo</a>
-            <a class="btn-secondary" href="#compras">Ver minhas compras</a>
-          </div>
-
-          <div class="hero-highlights">
-            <div>
-              <strong>2 anos</strong>
-              <span>de garantia</span>
-            </div>
-            <div>
-              <strong>Aço 316L</strong>
-              <span>alta durabilidade</span>
-            </div>
-            <div>
-              <strong>5 ATM</strong>
-              <span>resistência à água</span>
-            </div>
-          </div>
+  <section class="catalogo" id="catalogo">
+    <div class="catalogo-topo">
+      <h2>Catálogo</h2>
+      <div class="ferramentas">
+        <div class="filtros" role="group" aria-label="Filtrar por categoria">
+          <button class="botao-filtro is-active" type="button" data-filter="todos">Todos</button>
+          <button class="botao-filtro" type="button" data-filter="classico">Clássico</button>
+          <button class="botao-filtro" type="button" data-filter="cor">Cor</button>
         </div>
+        <label class="busca">
+          <span class="sr-only">Buscar relógio</span>
+          <input id="procurar-produto" type="search" placeholder="Buscar relógio..." autocomplete="off" />
+        </label>
+      </div>
+    </div>
 
-        <div class="hero-visual">
-          <div class="hero-card-destaque">
-            <img
-              src="https://seculusft.vtexassets.com/arquivos/ids/174690-1280-auto/Relogios_Seculus_1000x1000_23742GPSVDA2.webp?v=638925146633500000&quality=8"
-              alt="Relógio Masculino Dourado Aço em destaque"
-            />
-            <div class="destaque-info">
-              <span>Destaque da semana</span>
-              <strong>Dourado Aço • R$ 789,00</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-        <div class="catalog-tools">
-          <div class="filter-list">
-            <button class="botao-filtro is-active" type="button" data-filter="todos">Todos</button>
-            <button class="botao-filtro" type="button" data-filter="classico">Clássico</button>
-            <button class="botao-filtro" type="button" data-filter="cor">Cor</button>
-          </div>
-          <input
-            id="procurar-produto"
-            type="search"
-            placeholder="Buscar relógio..."
-            autocomplete="off"
-          />
-        </div>
+    <div class="grade" id="product-grid">
+      <article class="card" data-category="classico" data-price="789" data-name="Relógio Masculino Dourado Aço com Marcações">
+        <div class="card-visual"><img class="foto-dourado" src="assets/produto-dourado-aco.svg" alt="Relógio masculino dourado de aço com marcações no pulso" width="900" height="601" loading="lazy" /></div>
+        <p class="categoria">Clássico</p>
+        <h3>Relógio Masculino Dourado Aço com Marcações</h3>
+        <p class="preco">R$ 789,00</p>
+        <button class="comprar" type="button" data-buy>Comprar</button>
+      </article>
 
-        <div class="product-grid" id="product-grid">
-          <article class="product-card" data-category="classico" data-price="789">
-            <div class="product-image">
-              <img
-                src="https://seculusft.vtexassets.com/arquivos/ids/174690-1280-auto/Relogios_Seculus_1000x1000_23742GPSVDA2.webp?v=638925146633500000&quality=8"
-                alt="Relógio Masculino Dourado Aço com Marcações"
-              />
-            </div>
-            <span class="product-category">Clássico</span>
-            <h3>Relógio Masculino Dourado Aço com Marcações</h3>
-            <strong>R$ 789,00</strong>
-            <button class="buy-button" type="button" data-buy>Comprar</button>
-          </article>
+      <article class="card" data-category="classico" data-price="559" data-name="Relógio Masculino Aro 3D Prateado Mostrador Azul">
+        <div class="card-visual"><img class="foto-azul" src="assets/produto-prateado-mostrador-azul.svg" alt="Relógio masculino prateado com mostrador azul em detalhe" width="900" height="470" loading="lazy" /></div>
+        <p class="categoria">Clássico</p>
+        <h3>Relógio Masculino Aro 3D Prateado Mostrador Azul</h3>
+        <p class="preco">R$ 559,00</p>
+        <button class="comprar" type="button" data-buy>Comprar</button>
+      </article>
 
-          <article class="product-card" data-category="classico" data-price="559">
-            <div class="product-image">
-              <img
-                src="https://seculusft.vtexassets.com/arquivos/ids/177577-1280-auto/44391G0SVNA4.webp?v=639253345636330000&quality=8"
-                alt="Relógio Masculino Aro 3D Prateado Mostrador Azul"
-              />
-            </div>
-            <span class="product-category">Clássico</span>
-            <h3>Relógio Masculino Aro 3D Prateado Mostrador Azul</h3>
-            <strong>R$ 559,00</strong>
-            <button class="buy-button" type="button" data-buy>Comprar</button>
-          </article>
+      <article class="card" data-category="cor" data-price="399" data-name="Relógio Masculino Semi Slim Mostrador Rosa">
+        <div class="card-visual"><img class="foto-rosa" src="assets/produto-semi-slim-mostrador-rosa.svg" alt="Relógio semi slim com mostrador rosa e pulseira em malha rosé" width="500" height="750" loading="lazy" /></div>
+        <p class="categoria">Cor</p>
+        <h3>Relógio Masculino Semi Slim Mostrador Rosa</h3>
+        <p class="preco">R$ 399,00</p>
+        <button class="comprar" type="button" data-buy>Comprar</button>
+      </article>
 
-          <article class="product-card" data-category="cor" data-price="399">
-            <div class="product-image">
-              <img
-                src="https://seculusft.vtexassets.com/arquivos/ids/177896-1280-auto/77375G0SVNA3.webp?v=639276839277530000&quality=8"
-                alt="Relógio Masculino Semi Slim Mostrador Rosa"
-              />
-            </div>
-            <span class="product-category">Cor</span>
-            <h3>Relógio Masculino Semi Slim Mostrador Rosa</h3>
-            <strong>R$ 399,00</strong>
-            <button class="buy-button" type="button" data-buy>Comprar</button>
-          </article>
+      <article class="card" data-category="cor" data-price="449" data-name="Relógio Masculino Aro 3D Mostrador Prata">
+        <div class="card-visual"><img class="foto-prata" src="assets/produto-mostrador-prata.svg" alt="Relógio masculino com mostrador prata em caixa de apresentação" width="900" height="470" loading="lazy" /></div>
+        <p class="categoria">Cor</p>
+        <h3>Relógio Masculino Aro 3D Mostrador Prata</h3>
+        <p class="preco">R$ 449,00</p>
+        <button class="comprar" type="button" data-buy>Comprar</button>
+      </article>
+    </div>
+    <p class="vazio" id="sem-resultados" hidden>Nenhum relógio encontrado.</p>
+  </section>
 
-          <article class="product-card" data-category="cor" data-price="449">
-            <div class="product-image">
-              <img
-                src="https://seculusft.vtexassets.com/arquivos/ids/177454-1280-auto/44391G0SVNA3.webp?v=639250890839970000&quality=8"
-                alt="Relógio Masculino Aro 3D Mostrador Prata"
-              />
-            </div>
-            <span class="product-category">Cor</span>
-            <h3>Relógio Masculino Aro 3D Mostrador Prata</h3>
-            <strong>R$ 449,00</strong>
-            <button class="buy-button" type="button" data-buy>Comprar</button>
-          </article>
-        </div>
-      </section>
-      <section class="cart" id="compras">
-        <h2>Suas compras</h2>
-        <ul id="cart-items"></ul>
-        <p>Total: <strong id="cart-total">R$ 0,00</strong></p>
-      </section>
-    </main>
+  <section class="compras" id="compras">
+    <h2>Suas compras</h2>
+    <p class="compras-vazio" id="cart-empty">Nenhum item ainda. Escolha um relógio no catálogo.</p>
+    <ul id="cart-items"></ul>
+    <p class="total">Total: <strong id="cart-total">R$ 0,00</strong></p>
+    <p class="nota">Os itens ficam só nesta página.</p>
+  </section>
+</main>
 
-    <footer>
-      <p>© 2026 Hora // Livre</p>
-    </footer>
-
-    <script src="script.js"></script>
-  </body>
+<footer><p>© 2026 Hora // Livre</p></footer>
+<script src="script.js"></script>
+</body>
 </html>
