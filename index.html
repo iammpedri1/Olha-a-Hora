@@ -13,7 +13,7 @@
   <a class="marca" href="#top">hora <span>//</span> livre</a>
   <nav class="menu" aria-label="Principal">
     <a href="#catalogo">Catálogo</a>
-    <a href="#compras">Suas compras <span id="cart-count" class="contador" hidden>0</span></a>
+    <a href="#compras">Suas compras <span id="contador-carrinho" class="contador" hidden>0</span></a>
   </nav>
 </header>
 
@@ -44,9 +44,9 @@
       <h2>Catálogo</h2>
       <div class="ferramentas">
         <div class="filtros" role="group" aria-label="Filtrar por categoria">
-          <button class="botao-filtro is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-          <button class="botao-filtro" type="button" data-filter="classico" aria-pressed="false">Clássico</button>
-          <button class="botao-filtro" type="button" data-filter="cor" aria-pressed="false">Cor</button>
+          <button class="botao-filtro ativo" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button class="botao-filtro" type="button" data-filtro="classico" aria-pressed="false">Clássico</button>
+          <button class="botao-filtro" type="button" data-filtro="cor" aria-pressed="false">Cor</button>
         </div>
         <label class="busca">
           <span class="sr-only">Buscar relógio</span>
@@ -55,37 +55,37 @@
       </div>
     </div>
 
-    <div class="grade" id="product-grid">
-      <article class="card" data-category="classico" data-price="789" data-name="Relógio Masculino Dourado Aço com Marcações">
+    <div class="grade" id="grade-produtos">
+      <article class="card" data-categoria="classico" data-preco="789">
         <div class="card-visual"><img class="foto-dourado" src="assets/produto-dourado-aco.svg" alt="Relógio masculino dourado de aço com marcações no pulso" width="900" height="601" loading="lazy" /></div>
         <p class="categoria">Clássico</p>
         <h3>Relógio Masculino Dourado Aço com Marcações</h3>
         <p class="preco">R$ 789,00</p>
-        <button class="comprar" type="button" data-buy>Comprar</button>
+        <button class="comprar" type="button" data-comprar>Comprar</button>
       </article>
 
-      <article class="card" data-category="classico" data-price="559" data-name="Relógio Masculino Aro 3D Prateado Mostrador Azul">
+      <article class="card" data-categoria="classico" data-preco="559">
         <div class="card-visual"><img class="foto-azul" src="assets/produto-prateado-mostrador-azul.svg" alt="Relógio masculino prateado com mostrador azul em detalhe" width="900" height="470" loading="lazy" /></div>
         <p class="categoria">Clássico</p>
         <h3>Relógio Masculino Aro 3D Prateado Mostrador Azul</h3>
         <p class="preco">R$ 559,00</p>
-        <button class="comprar" type="button" data-buy>Comprar</button>
+        <button class="comprar" type="button" data-comprar>Comprar</button>
       </article>
 
-      <article class="card" data-category="cor" data-price="399" data-name="Relógio Masculino Semi Slim Mostrador Rosa">
+      <article class="card" data-categoria="cor" data-preco="399">
         <div class="card-visual"><img class="foto-rosa" src="assets/produto-semi-slim-mostrador-rosa.svg" alt="Relógio semi slim com mostrador rosa e pulseira em malha rosé" width="500" height="750" loading="lazy" /></div>
         <p class="categoria">Cor</p>
         <h3>Relógio Masculino Semi Slim Mostrador Rosa</h3>
         <p class="preco">R$ 399,00</p>
-        <button class="comprar" type="button" data-buy>Comprar</button>
+        <button class="comprar" type="button" data-comprar>Comprar</button>
       </article>
 
-      <article class="card" data-category="cor" data-price="449" data-name="Relógio Masculino Aro 3D Mostrador Prata">
-        <div class="card-visual"><img class="foto-prata" src="assets/produto-mostrador-prata.svg" alt="Relógio masculino com mostrador prata em caixa de apresentação" width="900" height="470" loading="lazy" /></div>
+      <article class="card" data-categoria="cor" data-preco="449">
+        <div class="card-visual"><img src="assets/produto-mostrador-prata.svg" alt="Relógio masculino com mostrador prata em caixa de apresentação" width="900" height="470" loading="lazy" /></div>
         <p class="categoria">Cor</p>
         <h3>Relógio Masculino Aro 3D Mostrador Prata</h3>
         <p class="preco">R$ 449,00</p>
-        <button class="comprar" type="button" data-buy>Comprar</button>
+        <button class="comprar" type="button" data-comprar>Comprar</button>
       </article>
     </div>
     <p class="vazio" id="sem-resultados" aria-live="polite" hidden>Nenhum relógio encontrado.</p>
@@ -93,9 +93,9 @@
 
   <section class="compras" id="compras">
     <h2>Suas compras</h2>
-    <p class="compras-vazio" id="cart-empty">Nenhum item ainda. Escolha um relógio no catálogo.</p>
-    <ul id="cart-items"></ul>
-    <p class="total">Total: <strong id="cart-total">R$ 0,00</strong></p>
+    <p class="compras-vazio" id="carrinho-vazio">Nenhum item ainda. Escolha um relógio no catálogo.</p>
+    <ul id="carrinho-itens"></ul>
+    <p class="total">Total: <strong id="carrinho-total">R$ 0,00</strong></p>
     <p class="nota">Os itens ficam só nesta página.</p>
   </section>
 </main>

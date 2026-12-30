@@ -1,5 +1,5 @@
 const botoesFiltro = document.querySelectorAll('.botao-filtro');
-const cardsProduto = document.querySelectorAll('#product-grid .card');
+const cardsProduto = document.querySelectorAll('#grade-produtos .card');
 const campoBusca = document.getElementById('procurar-produto');
 const semResultados = document.getElementById('sem-resultados');
 
@@ -20,10 +20,10 @@ function atualizarCatalogo() {
   let visiveis = 0;
 
   cardsProduto.forEach((card) => {
-    const combinaCategoria = filtroAtivo === 'todos' || card.dataset.category === filtroAtivo;
+    const combinaCategoria = filtroAtivo === 'todos' || card.dataset.categoria === filtroAtivo;
     const combinaBusca = normalizarTexto(card.querySelector('h3').textContent).includes(termoBusca);
     const mostrar = combinaCategoria && combinaBusca;
-    card.style.display = mostrar ? '' : 'none';
+    card.hidden = !mostrar;
     if (mostrar) visiveis += 1;
   });
 
@@ -33,12 +33,12 @@ function atualizarCatalogo() {
 botoesFiltro.forEach((botao) => {
   botao.addEventListener('click', () => {
     botoesFiltro.forEach((b) => {
-      b.classList.remove('is-active');
+      b.classList.remove('ativo');
       b.setAttribute('aria-pressed', 'false');
     });
-    botao.classList.add('is-active');
+    botao.classList.add('ativo');
     botao.setAttribute('aria-pressed', 'true');
-    filtroAtivo = botao.dataset.filter;
+    filtroAtivo = botao.dataset.filtro;
     atualizarCatalogo();
   });
 });
@@ -46,13 +46,13 @@ botoesFiltro.forEach((botao) => {
 campoBusca.addEventListener('input', atualizarCatalogo);
 
 // Carrinho simples, só nesta página (sem checkout).
-const listaCarrinho = document.getElementById('cart-items');
-const totalCarrinho = document.getElementById('cart-total');
-const carrinhoVazio = document.getElementById('cart-empty');
-const contador = document.getElementById('cart-count');
+const listaCarrinho = document.getElementById('carrinho-itens');
+const totalCarrinho = document.getElementById('carrinho-total');
+const carrinhoVazio = document.getElementById('carrinho-vazio');
+const contador = document.getElementById('contador-carrinho');
 const itens = [];
 
-const formatar = (valor) =>
+const formatarPreco = (valor) =>
   valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 function desenharCarrinho() {
@@ -64,7 +64,7 @@ function desenharCarrinho() {
     nome.textContent = item.nome;
     const preco = document.createElement('span');
     preco.className = 'item-preco';
-    preco.textContent = formatar(item.preco);
+    preco.textContent = formatarPreco(item.preco);
     const remover = document.createElement('button');
     remover.type = 'button';
     remover.className = 'remover';
@@ -79,16 +79,16 @@ function desenharCarrinho() {
   });
 
   const total = itens.reduce((soma, item) => soma + item.preco, 0);
-  totalCarrinho.textContent = formatar(total);
+  totalCarrinho.textContent = formatarPreco(total);
   carrinhoVazio.hidden = itens.length !== 0;
   contador.hidden = itens.length === 0;
   contador.textContent = String(itens.length);
 }
 
-document.querySelectorAll('[data-buy]').forEach((botao) => {
+document.querySelectorAll('[data-comprar]').forEach((botao) => {
   botao.addEventListener('click', () => {
     const card = botao.closest('.card');
-    itens.push({ nome: card.dataset.name, preco: Number(card.dataset.price) });
+    itens.push({ nome: card.querySelector('h3').textContent, preco: Number(card.dataset.preco) });
     desenharCarrinho();
     botao.textContent = 'Adicionado';
     clearTimeout(botao.temporizador);
